@@ -6,6 +6,8 @@ plans an investigation, delegates work to specialist agents, aggregates their
 findings, and produces a single executive report. A Streamlit dashboard
 visualises the whole investigation live.
 
+**Live demo:** <https://trustnet-cybersec.streamlit.app/>
+
 > **Note:** This is an academic / demonstration project. The specialist tools
 > (domain age, IP reputation, MITRE mapping, SIEM lookups, etc.) are **mocked
 > heuristics** for demonstration and are not connected to live threat-intel
@@ -81,8 +83,8 @@ phishing-agent/
 ### 1. Clone
 
 ```bash
-git clone https://github.com/<your-username>/phishing-agent.git
-cd phishing-agent
+git clone https://github.com/UNICSX/TRUSTNET.git
+cd TRUSTNET
 ```
 
 ### 2. Create a virtual environment
