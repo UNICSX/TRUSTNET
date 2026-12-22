@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+.git
+.venv
+venv
+__pycache__
+*.pyc
+Dashboard
+final_report.json
+memory_store.json
+results.json
+output.txt

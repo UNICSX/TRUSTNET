@@ -131,6 +131,41 @@ streamlit run Dashboard/app.py
 
 Then open the URL Streamlit prints (usually <http://localhost:8501>).
 
+### Web app (FastAPI, no Streamlit)
+
+```bash
+pip install -r requirements-api.txt
+uvicorn api.server:app --reload
+```
+
+Open <http://localhost:8000> for the dashboard, or <http://localhost:8000/docs>
+for interactive API docs.
+
+| Method | Path | Purpose |
+| ------ | ---- | ------- |
+| `GET`  | `/api/health` | Liveness check |
+| `POST` | `/api/investigations` | Start an investigation. Body: `{"query": "..."}`. Returns `202` and a job `id` |
+| `GET`  | `/api/investigations/{id}` | Poll status (`queued`, `running`, `completed`, `failed`) and get the result. Add `?include_raw=true` for the full coordinator output |
+| `GET`  | `/api/investigations/{id}/report` | Download the full JSON report |
+
+An investigation takes one to three minutes, so it runs in the background
+and the client polls for the result. Investigations run **one at a time**,
+because the coordinator and its shared memory are global to the process.
+Others wait in a queue.
+
+Files: `investigation_service.py` (turns coordinator output into a clean
+result, with no UI code), `api/server.py` (FastAPI) and `web/` (static HTML,
+CSS and JS dashboard).
+
+Optional environment variables:
+
+| Variable | Default | Meaning |
+| -------- | ------- | ------- |
+| `TRUSTNET_CORS_ORIGINS` | *(none)* | Comma-separated origins allowed to call the API, if you host a frontend elsewhere |
+| `TRUSTNET_MAX_QUERY_CHARS` | `8000` | Longest accepted request |
+| `TRUSTNET_MAX_QUEUED_JOBS` | `10` | Queued and running jobs allowed before new ones get `429` |
+| `TRUSTNET_MAX_STORED_JOBS` | `100` | Finished jobs kept in memory |
+
 ### Command line
 
 ```bash
@@ -148,6 +183,35 @@ their Office365 credentials immediately. The email contains the link
 https://micros0ft-login-security.xyz — please investigate whether this is a
 phishing campaign.
 ```
+
+---
+
+## Deploying the FastAPI web app
+
+The included `Dockerfile` runs the API and dashboard on `$PORT` (default
+8000). Set the four `GROQ_*` keys as environment variables on the host, and
+never bake `.env` into the image (`.dockerignore` excludes it).
+
+```bash
+docker build -t trustnet .
+docker run -p 8000:8000 --env-file .env trustnet
+```
+
+**Render** (free tier): New → Web Service → connect the repo → Runtime:
+Docker → add the `GROQ_*` keys under Environment → Deploy.
+
+**Railway / Fly.io / Google Cloud Run**: deploy from the Dockerfile the
+same way, with the keys set as environment variables or secrets.
+
+**Without Docker** (Render "Python" runtime, a VPS and similar):
+
+- Build command: `pip install -r requirements-api.txt`
+- Start command: `uvicorn api.server:app --host 0.0.0.0 --port $PORT --workers 1`
+
+Keep **one worker** (`--workers 1`). Jobs are stored in memory, so with more
+workers the polling request may reach a process that doesn't know the job.
+A restart also clears jobs in progress. That's fine for a demo. For heavier
+use, move jobs to Redis or a database.
 
 ---
 

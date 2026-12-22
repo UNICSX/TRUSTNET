@@ -19,7 +19,7 @@ phishing = PhishingAgent()
 threat = ThreatHunterAgent()
 soc = SOCAgent()
 
-coordinator = Coordinator(
+coordinator = Coordinator( # Speacialists are being created and then given to the coordinator
     phishing_agent=phishing,
     threat_agent=threat,
     soc_agent=soc,

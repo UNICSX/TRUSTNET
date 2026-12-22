@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TRUSTNET</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <h1>TRUSTNET</h1>
+    <p>Multi-Agent Cyber Investigation Platform</p>
+  </div>
+  <div class="status-pill" id="statusPill" data-state="idle">Idle</div>
+  <div class="clock">
+    <span class="label">System time</span>
+    <span id="clock">--:--:--</span>
+  </div>
+</header>
+
+<main>
+
+  <!-- Investigation -->
+  <section>
+    <div class="section-head">
+      <h2>Investigation</h2>
+      <p>Submit an email, URL, IOC, alert, or incident description. TRUSTNET coordinates all specialist agents automatically.</p>
+    </div>
+    <form class="card" id="form">
+      <label for="query" class="sr-only">Investigation input</label>
+      <textarea id="query" rows="8" maxlength="8000" placeholder="Example:
+
+Received an email from support@micros0ft-security.com asking users to verify their Office365 credentials immediately. The email contains https://micros0ft-login-security.xyz — please investigate whether this is a phishing campaign."></textarea>
+      <div class="form-row">
+        <span class="hint" id="formHint">Enter an investigation request to continue.</span>
+        <div class="form-actions">
+          <button type="button" class="btn ghost" id="sampleBtn">Use example</button>
+          <button type="submit" class="btn primary" id="startBtn">Start investigation</button>
+        </div>
+      </div>
+      <div class="error" id="formError" hidden></div>
+    </form>
+  </section>
+
+  <!-- Pipeline -->
+  <section>
+    <div class="section-head">
+      <h2>Investigation pipeline</h2>
+      <p>The coordinator plans the case and delegates to specialists.</p>
+    </div>
+    <div class="pipeline" id="pipeline">
+      <div class="stage" data-stage="coordinator"><span class="stage-name">Coordinator</span><span class="badge waiting">Waiting</span></div>
+      <div class="stage" data-stage="phishing"><span class="stage-name">Phishing</span><span class="badge waiting">Waiting</span></div>
+      <div class="stage" data-stage="threat"><span class="stage-name">Threat Hunter</span><span class="badge waiting">Waiting</span></div>
+      <div class="stage" data-stage="soc"><span class="stage-name">SOC Alert Triage</span><span class="badge waiting">Waiting</span></div>
+    </div>
+    <p class="progress-note" id="progressNote" hidden></p>
+  </section>
+
+  <!-- Agents -->
+  <section>
+    <div class="section-head">
+      <h2>Specialist agents</h2>
+      <p>Results from every autonomous agent.</p>
+    </div>
+    <div class="grid-3" id="agents"></div>
+  </section>
+
+  <!-- Executive report -->
+  <section>
+    <div class="section-head">
+      <h2>Executive report</h2>
+      <p>High-level investigation outcome.</p>
+    </div>
+    <div class="card" id="report">
+      <p class="muted">Run an investigation to generate the executive report.</p>
+    </div>
+  </section>
+
+  <!-- Timeline + runtime -->
+  <section class="split">
+    <div>
+      <div class="section-head">
+        <h2>Timeline</h2>
+        <p>Chronological investigation events.</p>
+      </div>
+      <div class="card" id="timeline"><p class="muted">No events yet.</p></div>
+    </div>
+    <div>
+      <div class="section-head">
+        <h2>Runtime</h2>
+        <p>Execution metrics.</p>
+      </div>
+      <div class="card stats" id="runtime">
+        <div class="stat"><span class="stat-value" data-k="agents_executed">–</span><span class="stat-label">Agents executed</span></div>
+        <div class="stat"><span class="stat-value" data-k="tools_executed">–</span><span class="stat-label">Tools executed</span></div>
+        <div class="stat"><span class="stat-value" data-k="plans_generated">–</span><span class="stat-label">Plans generated</span></div>
+        <div class="stat"><span class="stat-value" data-k="runtime_seconds">–</span><span class="stat-label">Runtime</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Evidence -->
+  <section>
+    <div class="section-head">
+      <h2>Indicators of compromise</h2>
+      <p>Evidence collected during the investigation.</p>
+    </div>
+    <div class="grid-3" id="evidence"><div class="card"><p class="muted">No evidence yet.</p></div></div>
+  </section>
+
+  <!-- Export -->
+  <section>
+    <div class="section-head">
+      <h2>Export report</h2>
+      <p>Download the complete investigation report for auditing, incident response, or compliance.</p>
+    </div>
+    <div class="card export">
+      <a class="btn primary disabled" id="downloadBtn" aria-disabled="true">Download JSON report</a>
+      <span class="muted" id="exportNote">No report available yet.</span>
+    </div>
+  </section>
+
+</main>
+
+<footer>TRUSTNET · Multi-Agent Investigation Dashboard</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -106,7 +106,7 @@ with st.sidebar:
 # Header
 # ============================================
 
-@st.fragment(run_every="1s")
+@st.fragment(run_every="1s") # Periodically update a specific part of the header(which is the live clock.)
 def render_header():
 
     current_time = datetime.now(

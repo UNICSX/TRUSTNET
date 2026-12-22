@@ -1,0 +1,5 @@
+# Dependencies for the FastAPI deployment (no Streamlit).
+groq
+python-dotenv>=1.0.0
+fastapi>=0.115
+uvicorn[standard]>=0.30
