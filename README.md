@@ -48,15 +48,22 @@ consistently.
 ## Tech stack
 
 - **Python**
-- **Groq** LLM API (`llama-3.1-8b-instant`) for every agent
-- **Streamlit** for the live dashboard
+- **Groq** LLM API (`openai/gpt-oss-20b`) with tool calling, for every agent
+- **Custom multi-agent orchestration**: coordinator and specialists built
+  from scratch (no LangChain or CrewAI), communicating over ACP
+- **Streamlit** for the live dashboard, deployed on Streamlit Community Cloud
+- **FastAPI** with a static HTML/CSS/JS frontend and **Docker**, as an
+  alternative deployment
+- Libraries: `groq`, `streamlit`, `python-dotenv`, `fastapi`, `uvicorn`
+
+Models are set per agent in `config.py`.
 
 ---
 
 ## Project structure
 
 ```
-phishing-agent/
+TRUSTNET/
 ├── main.py                 # CLI entry point (runs an investigation in the terminal)
 ├── config.py               # Models, limits, env var names
 ├── coordinator.py          # Coordinator orchestration
@@ -69,11 +76,17 @@ phishing-agent/
 ├── soc/                    # SOC specialist (agent, prompts, tools, specs)
 ├── threat_hunter/          # Threat specialist (agent, prompts, tools, specs)
 ├── data/                   # Sample emails
-└── Dashboard/
-    ├── app.py              # Streamlit entry point
-    ├── assets/style.css
-    ├── Components/         # Dashboard UI components
-    └── utils/api.py        # Bridges the dashboard to the coordinator
+├── Dashboard/
+│   ├── app.py              # Streamlit entry point
+│   ├── assets/style.css
+│   ├── Components/         # Dashboard UI components
+│   └── utils/api.py        # Bridges the dashboard to the coordinator
+├── investigation_service.py # UI-independent investigation runner (used by the API)
+├── api/server.py           # FastAPI server
+├── web/                    # HTML/CSS/JS dashboard served by FastAPI
+├── Dockerfile
+├── requirements.txt        # Streamlit deployment
+└── requirements-api.txt    # FastAPI deployment
 ```
 
 ---
